@@ -1,0 +1,54 @@
+{
+  "routing": {
+    "hb": {
+      "source": "rot",
+      "distances": {
+        "kleb": 395.599,
+        "rot": 376.3273
+      },
+      "routed_auroc": 0.515,
+      "global_auroc": 0.5491,
+      "n": 8954
+    },
+    "kleb": {
+      "source": "hb",
+      "distances": {
+        "hb": 395.599,
+        "rot": 761.2349
+      },
+      "routed_auroc": 0.6089,
+      "global_auroc": 0.6171,
+      "n": 3276
+    },
+    "rot": {
+      "source": "hb",
+      "distances": {
+        "hb": 376.3273,
+        "kleb": 761.2349
+      },
+      "routed_auroc": 0.5699,
+      "global_auroc": 0.5811,
+      "n": 900
+    }
+  },
+  "calibration": {
+    "hb": {
+      "ece_raw": 0.1731,
+      "ece_iso_source": 0.1667,
+      "brier_raw": 0.2038,
+      "brier_iso_source": 0.2017
+    },
+    "kleb": {
+      "ece_raw": 0.4743,
+      "ece_iso_source": 0.2817,
+      "brier_raw": 0.4155,
+      "brier_iso_source": 0.2648
+    },
+    "rot": {
+      "ece_raw": 0.3548,
+      "ece_iso_source": 0.2716,
+      "brier_raw": 0.3908,
+      "brier_iso_source": 0.3396
+    }
+  }
+}

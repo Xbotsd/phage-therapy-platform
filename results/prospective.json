@@ -1,0 +1,20 @@
+{
+  "hb": {
+    "active_hit": 0.254,
+    "exploit_hit": 0.64,
+    "random_hit": 0.207,
+    "prevalence": 0.201
+  },
+  "kleb": {
+    "active_hit": 0.198,
+    "exploit_hit": 0.657,
+    "random_hit": 0.187,
+    "prevalence": 0.174
+  },
+  "rot": {
+    "active_hit": 0.471,
+    "exploit_hit": 0.774,
+    "random_hit": 0.43,
+    "prevalence": 0.4289
+  }
+}

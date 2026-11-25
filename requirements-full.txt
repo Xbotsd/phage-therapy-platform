@@ -1,0 +1,10 @@
+-r requirements.txt
+
+# Optional: sequence embedding, document generation, SRA audit
+torch>=2.0
+transformers==4.40.2
+fair-esm>=2.0
+pillow>=10.0
+pypdf>=3.0
+python-docx>=1.1
+sampling-rate-audit @ git+https://github.com/Xbotsd/sampling-rate-audit

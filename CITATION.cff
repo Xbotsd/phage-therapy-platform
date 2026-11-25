@@ -1,0 +1,17 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below."
+title: "Phage Therapy Prediction Platform"
+version: 0.1.0
+date-released: 2026-11-25
+authors:
+  - family-names: "Xbotsd"
+    given-names: ""
+license: MIT
+url: "https://github.com/Xbotsd/phage-therapy-platform"
+abstract: "Research prototype for phage-host range prediction, ranking, therapy feasibility scoring and active learning."
+keywords:
+  - bacteriophage
+  - phage therapy
+  - host range
+  - machine learning
+  - protein language model
