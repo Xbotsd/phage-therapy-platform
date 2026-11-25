@@ -1,9 +1,9 @@
 # Docs
 
-| 文件 | 内容 |
+| File | Content |
 |---|---|
-| `architecture.docx` | 平台功能架构：五输出、数据模型、自学习循环、原型演示、路线图 |
-| `sra-audit.docx` | 采样率审计（SRA 协议）、CORAL 域适应、面板等渗校准 |
-| `gap-closing.docx` | 三项缺口补齐：EOP 分布、跨面板 few-shot、前瞻选样策略 |
+| `architecture.md` | Platform architecture: five outputs, data model, self-learning loop, demo, roadmap |
+| `sra-audit.md` | Sampling-rate audit (SRA protocol), CORAL domain adaptation, panel isotonic calibration |
+| `gap-closing.md` | Closing three gaps: EOP distribution, cross-panel few-shot, prospective selection |
 
-文档为研究记录，数字与结论以仓库 `results/` 中的 JSON 为准。
+Numbers and conclusions should be read together with the JSON files in `../results/`.

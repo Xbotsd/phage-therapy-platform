@@ -1,10 +1,10 @@
 # Data
 
-V0.1.0 只随仓库分发**派生特征**，不分发原始基因组。
+V0.1.0 distributes **derived features only**; raw genomes are not included.
 
 ## Included
 
-`kleb/features.npz` — KlebPhaCol 面板缓存特征：
+`kleb/features.npz` — cached features for the KlebPhaCol panel:
 
 | key | shape | meaning |
 |---|---|---|
@@ -17,21 +17,21 @@ V0.1.0 只随仓库分发**派生特征**，不分发原始基因组。
 
 ## Sources
 
-- **KlebPhaCol**：`fultonbio/Catalysis-Dataset` 的 `KlebPhaCol` 目录（host-major 矩阵 + 基因组面板）。
-- **HostBuster**：同一仓库的 `HostBuster` 目录（121 × 74），用于跨面板实验，未随仓库分发。
-- **Rotman**：同一仓库的 `Rotman` 目录（20 × 45），同上。
-- **Arthrobacter**：`veganm/ArthrobacterPhageHostRange`（MIT），用于 EOP 分布与早期示范。
+- **KlebPhaCol**: `fultonbio/Catalysis-Dataset`, `KlebPhaCol` folder (host-major matrix and genome panels).
+- **HostBuster**: same repository, `HostBuster` folder (121 × 74); used for cross-panel experiments, not distributed here.
+- **Rotman**: same repository, `Rotman` folder (20 × 45); same.
+- **Arthrobacter**: `veganm/ArthrobacterPhageHostRange` (MIT), used for the EOP distribution and the early demo.
 
 ## License caveat
 
-`Catalysis-Dataset` 仓库本身**没有附许可证**。原始数据来自已发表研究；在再分发或商用前，请逐项确认原始论文与仓库条款。本仓库只包含派生数值特征，不包含原始序列。
+The `Catalysis-Dataset` repository does **not** carry a license. The underlying data come from published studies; confirm the original papers and repository terms before redistribution or commercial use. This repository contains only derived numeric features, not raw sequences.
 
 ## Regenerating features
 
-完整流程需要原始 FASTA，见主仓库实验脚本（未随 V0.1.0 分发）：
+The full pipeline requires raw FASTA files and the experimental scripts (not part of V0.1.0):
 
-1. 下载面板 FASTA；
-2. 六框 ORF 扫描，取最长 40 个 ORF；
-3. ESM-2 8M 编码并均值池化；
-4. 基因组 6-mer 频率 + 联合 SVD 32 维；
-5. 按 `features.npz` 的 key 保存。
+1. download the panel FASTA files;
+2. six-frame ORF scan, keep the 40 longest ORFs;
+3. encode with ESM-2 8M and mean-pool;
+4. compute genome 6-mer frequencies and a joint 32-dimensional SVD;
+5. save with the keys used in `features.npz`.

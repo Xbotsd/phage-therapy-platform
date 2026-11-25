@@ -2,24 +2,24 @@
 
 **V0.1.0 · research prototype · not for clinical use**
 
-噬菌体—宿主范围预测与治疗可行性评估的研究原型。给定一株宿主与候选噬菌体，输出五项结果：能否感染、感染效率、逃逸风险、杀菌量级、治疗可行性；并支持数据库快速匹配与主动学习闭环。
+Given a bacterial host and a panel of candidate phages, this prototype returns five outputs: whether a phage can infect, an infection-efficiency estimate, an escape-risk estimate, a killing-magnitude estimate, and a therapy-feasibility score. It also provides fast top-k matching and an active-learning loop.
+
+> V0.1.0 is a runnable research prototype, not a medical device. Only host-range prediction is trained on real labels. EOP, escape, killing and feasibility are priors or simulations and are flagged `provisional`.
 
 ---
 
 ## Status
 
-V0.1.0 是**可运行的研究原型**，不是临床决策工具。
-
-| 能力 | 状态 |
+| Capability | Status |
 |---|---|
-| 宿主范围预测 / top-k 匹配 | ✅ 有真实标签与可复验结果 |
-| EOP 估计 | ⚠️ 先验（Arthrobacter 实测中位数 0.08），非通用模型 |
-| 逃逸风险 | ⚠️ 先验评分 + 数据合同，无公开时序标签 |
-| 杀菌量级 | ⚠️ PD 模拟，未用 time-kill 标定 |
-| 治疗可行性 | ⚠️ 加权评分 + 证据等级，输出 `provisional` 标记 |
-| 主动学习 | ✅ 不确定性采样 + SQLite 反馈表 |
-| 面板校准 | ✅ 等渗校准，ECE 0.24 → 0.02 |
-| 跨面板零样本 | ❌ 三种策略均失败（见 docs/gap-closing.docx） |
+| Host-range prediction / top-k ranking | ✅ real labels, reproducible results |
+| EOP estimation | ⚠️ prior calibrated on Arthrobacter (median 0.08), not a general model |
+| Escape risk | ⚠️ prior score plus a data contract; no public time-series labels |
+| Killing magnitude | ⚠️ PD simulation, not calibrated against time-kill data |
+| Therapy feasibility | ⚠️ weighted score + evidence level, returns `provisional` |
+| Active learning | ✅ uncertainty sampling + SQLite feedback store |
+| Panel calibration | ✅ isotonic calibration, ECE 0.24 → 0.02 |
+| Zero-shot cross-panel | ❌ three strategies failed (see `docs/gap-closing.md`) |
 
 ---
 
@@ -44,7 +44,7 @@ python -m phageai.cli match --host 16 --top 5
 python -m phageai.cli predict --phage Roth27 --host 16 --moi 1.0
 ```
 
-示例输出：
+Example output:
 
 ```json
 [
@@ -53,56 +53,56 @@ python -m phageai.cli predict --phage Roth27 --host 16 --moi 1.0
 ]
 ```
 
-`p_infect` 只表示“值得做 spot test”，不表示临床有效。EOP、逃逸、杀菌与可行性在 V0.1.0 中均为先验或模拟，输出会带 `provisional: true`。
+`p_infect` means "worth a spot test", not "clinically effective". EOP, escape, killing and feasibility are priors or simulations in V0.1.0; the output carries `provisional: true`.
 
 ---
 
 ## What is included
 
-- `phageai/`：核心包
-  - `core.py`：数据加载、配对特征、宿主范围模型、EOP/逃逸/杀菌先验、可行性评分、主动学习、SQLite
-  - `cli.py`：`match` / `predict` / `active` / `seed`
-- `scripts/demo.py`：端到端演示
-- `data/kleb/features.npz`：KlebPhaCol 面板的缓存特征（63 宿主 × 52 噬菌体，3,276 配对）
-- `results/`：关键实验的指标摘要
-- `docs/`：三份方法报告（架构、SRA 审计、缺口补齐）
-- `tests/`：最小冒烟测试
+- `phageai/`
+  - `core.py`: data loading, pair features, host-range model, EOP/escape/killing priors, feasibility scoring, active learning, SQLite
+  - `cli.py`: `match`, `predict`, `active`, `seed`
+- `scripts/demo.py`: end-to-end demo
+- `data/kleb/features.npz`: cached features for the KlebPhaCol panel (63 hosts × 52 phages, 3,276 pairs)
+- `results/`: metric summaries for the experiments
+- `docs/`: English method notes (architecture, SRA audit, gap closing)
+- `tests/`: three smoke tests
 
-原始基因组与完整实验脚本不随仓库分发，见 `data/README.md`。
+Raw genomes and the full experimental scripts are not distributed with this release. See `data/README.md`.
 
 ---
 
 ## Data
 
-主面板来自公开的 Klebsiella 噬菌体—宿主交互数据集：
+The main panel is the public Klebsiella phage–host interaction collection:
 
-- `fultonbio/Catalysis-Dataset` → `KlebPhaCol`（63 × 52）
-- 另有 `HostBuster`（121 × 74）与 `Rotman`（20 × 45）用于跨面板实验
+- `fultonbio/Catalysis-Dataset` → `KlebPhaCol` (63 × 52)
+- `HostBuster` (121 × 74) and `Rotman` (20 × 45) are used for cross-panel experiments
 
-仓库只包含**派生特征**，不包含原始 FASTA。数据来源与许可注意事项见 `data/README.md`。
+This repository ships **derived features only**, not raw FASTA files. Sources and license caveats are in `data/README.md`.
 
 ---
 
 ## Key results
 
-单面板（KlebPhaCol，ESM-2 8M + 6-mer）：
+Single panel (KlebPhaCol, ESM-2 8M + 6-mer):
 
-| 划分 | AUROC | AUPRC | top-3 |
+| Split | AUROC | AUPRC | top-3 |
 |---|---|---|---|
-| 随机 5 折 | 0.817 | 0.522 | 0.544 |
-| 留一噬菌体 | 0.828 | 0.477 | 0.421 |
-| 留一宿主 | 0.551 | 0.202 | 0.465 |
+| Random 5-fold | 0.817 | 0.522 | 0.544 |
+| Leave-one-phage-out | 0.828 | 0.477 | 0.421 |
+| Leave-one-host-out | 0.551 | 0.202 | 0.465 |
 
-其他结论：
+Other findings:
 
-- **ESM-2 650M 没有提升**：AUROC 差 < 0.002（`results/host_range_8m.json`）。
-- **三面板合并没有自动变强**：13,130 配对，随机 0.727，留一面板 0.55–0.62。
-- **零样本跨面板失败**：CORAL、标准化、路由均不如全局模型。
-- **few-shot 需要约 250 条目标标签**：Rotman 从 0.580 升到 0.738。
-- **前瞻选样按概率而非不确定性**：top-50 命中率 0.64/0.66/0.77，是随机的 1.8–3.5 倍。
-- **校准有效**：ECE 从 0.24 降到 0.02。
+- **ESM-2 650M did not help**: AUROC difference < 0.002 (`results/host_range_8m.json`).
+- **More panels did not automatically help**: 13,130 pairs, random 0.727, leave-one-panel 0.55–0.62.
+- **Zero-shot cross-panel failed**: CORAL, per-panel standardisation and routing were all worse than the global model.
+- **Few-shot needs ~250 target labels**: Rotman rose from 0.580 to 0.738.
+- **Prospective selection by probability, not uncertainty**: top-50 hit rate 0.64/0.66/0.77, 1.8–3.5× random.
+- **Calibration works**: ECE from 0.24 to 0.02.
 
-详见 `results/` 与 `docs/`。
+See `results/` and `docs/`.
 
 ---
 
@@ -125,12 +125,12 @@ phage-therapy-platform/
 
 ## Limitations
 
-1. **标签缺口**：EOP 只有少量实测；逃逸与 time-kill 没有公开数据。
-2. **跨面板**：零样本不可用，新面板需要约 250 对标注做预实验。
-3. **模型规模**：650M 没有带来提升，瓶颈在数据而非编码器。
-4. **安全模块**：未接入 temperate / AMR / 毒力基因筛查。
-5. **临床验证**：没有前瞻性队列，`provisional` 结果不得写成治疗推荐。
-6. **生物安全**：本仓库不提供宿主范围扩展、裂解谱增强或毒力改造建议。
+1. **Label gap**: measured EOP is scarce; escape and time-kill data are not public.
+2. **Cross-panel**: zero-shot transfer is not usable; a new panel needs ~250 labelled pairs for a pilot.
+3. **Model scale**: 650M brought no gain; the bottleneck is data, not encoder capacity.
+4. **Safety module**: temperate/AMR/virulence screening is not integrated.
+5. **Clinical validation**: no prospective cohort; `provisional` results must never be presented as treatment recommendations.
+6. **Biosafety**: this repository provides no guidance for host-range expansion, lysis-spectrum engineering or virulence modification.
 
 ---
 
