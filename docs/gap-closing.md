@@ -11,7 +11,7 @@ Arthrobacter provides 75 usable EOP values. The distribution is strongly right-s
 | Statistic | Value |
 |---|---|
 | Median | 0.080 |
-| Interquartile range | 0.003 – 0.362 |
+| Interquartile range | 0.003 - 0.362 |
 | Fraction > 0.5 | 20% |
 | Maximum | 6.75 |
 
@@ -23,11 +23,11 @@ There are no comparable public time-series or time-kill datasets. Instead of inv
 
 | Field | Escape experiment | Time-kill experiment |
 |---|---|---|
-| Unit | phage × host pair | phage × host pair |
-| Design | serial passage, 7–14 days | MOI 0.1 / 1 / 10, 0–24 h |
+| Unit | phage x host pair | phage x host pair |
+| Design | serial passage, 7-14 days | MOI 0.1 / 1 / 10, 0-24 h |
 | Measurements | daily CFU, phage titre, resistance frequency | CFU/mL, PFU/mL, growth curve |
 | Sequencing | whole-genome sequencing of resistant mutants | optional |
-| Replication | ≥ 3 biological replicates per pair | ≥ 3 replicates per condition |
+| Replication | >= 3 biological replicates per pair | >= 3 replicates per condition |
 
 Until this contract is fulfilled, escape and killing must be marked `simulated` and excluded from the evidence component of feasibility.
 
@@ -62,18 +62,18 @@ A 30% hold-out is used as a "prospective batch"; the model is trained on the res
 
 | Panel | By probability | By uncertainty | Random | Lift |
 |---|---|---|---|---|
-| KlebPhaCol | 0.657 | 0.198 | 0.187 | 3.5× |
-| HostBuster | 0.640 | 0.254 | 0.207 | 3.1× |
-| Rotman | 0.774 | 0.471 | 0.430 | 1.8× |
+| KlebPhaCol | 0.657 | 0.198 | 0.187 | 3.5x |
+| HostBuster | 0.640 | 0.254 | 0.207 | 3.1x |
+| Rotman | 0.774 | 0.471 | 0.430 | 1.8x |
 
 Selection by probability is the right strategy for validation; uncertainty sampling is for model improvement, not for maximising hit rate.
 
 ### Prospective protocol
 
-1. **Stage 1**: spot-test the top 20 predicted phages per host; expected hit rate ≈ 0.6.
-2. **Stage 2**: write results back to `feedback`, recalibrate per panel; retrain after ≥ 250 pairs per panel.
+1. **Stage 1**: spot-test the top 20 predicted phages per host; expected hit rate ~ 0.6.
+2. **Stage 2**: write results back to `feedback`, recalibrate per panel; retrain after >= 250 pairs per panel.
 3. **Stage 3**: run time-kill and escape experiments on high-feasibility pairs to validate efficacy, not only infection.
-4. **Endpoints**: top-20 hit rate, ECE, time-kill success rate — not AUROC alone.
+4. **Endpoints**: top-20 hit rate, ECE, time-kill success rate - not AUROC alone.
 
 ## Conclusion
 

@@ -4,22 +4,22 @@ V0.1.0 distributes **derived features only**; raw genomes are not included.
 
 ## Included
 
-`kleb/features.npz` — cached features for the KlebPhaCol panel:
+`kleb/features.npz` - cached features for the KlebPhaCol panel:
 
 | key | shape | meaning |
 |---|---|---|
 | `hosts` | 63 | host IDs |
 | `phages` | 52 | phage IDs |
-| `host_svd` | 63 × 32 | host 6-mer SVD |
-| `phage_svd` | 52 × 32 | phage 6-mer SVD |
-| `phage_esm` | 52 × 320 | ESM-2 8M mean embedding |
-| `Y` | 63 × 52 | 0/1 host-range matrix |
+| `host_svd` | 63 x 32 | host 6-mer SVD |
+| `phage_svd` | 52 x 32 | phage 6-mer SVD |
+| `phage_esm` | 52 x 320 | ESM-2 8M mean embedding |
+| `Y` | 63 x 52 | 0/1 host-range matrix |
 
 ## Sources
 
 - **KlebPhaCol**: `fultonbio/Catalysis-Dataset`, `KlebPhaCol` folder (host-major matrix and genome panels).
-- **HostBuster**: same repository, `HostBuster` folder (121 × 74); used for cross-panel experiments, not distributed here.
-- **Rotman**: same repository, `Rotman` folder (20 × 45); same.
+- **HostBuster**: same repository, `HostBuster` folder (121 x 74); used for cross-panel experiments, not distributed here.
+- **Rotman**: same repository, `Rotman` folder (20 x 45); same.
 - **Arthrobacter**: `veganm/ArthrobacterPhageHostRange` (MIT), used for the EOP distribution and the early demo.
 
 ## License caveat

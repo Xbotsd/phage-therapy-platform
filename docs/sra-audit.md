@@ -11,9 +11,9 @@ Two questions:
 
 Genomes were split into 2 kb blocks and randomly retained at 50%, 25% and 12.5%. For each feature, the paired relative deficit is
 
-`d = ||x_f − x_1|| / ||x_1||`
+`d = ||x_f - x_1|| / ||x_1||`
 
-and a descriptive power law `d = C·f^(−p)` was fitted with `leakage_audit.estimator.estimate_order` from `sampling-rate-audit` 2.1.2.
+and a descriptive power law `d = C.f^(-p)` was fitted with `leakage_audit.estimator.estimate_order` from `sampling-rate-audit` 2.1.2.
 
 **The exponent is descriptive only.** It is fitted to the audited range and must not be extrapolated.
 
@@ -31,10 +31,10 @@ Twelve KlebPhaCol phages, mean over phages:
 Interpretation:
 
 - **GC is safe** across coverage levels.
-- **6-mer and ESM** are already 8–15% off at half the genome and 19–39% off at one eighth.
+- **6-mer and ESM** are already 8-15% off at half the genome and 19-39% off at one eighth.
 - **ORF count** should only be used on complete assemblies.
 
-Practical rule: if read-level or low-coverage data are used, require ≥50% of the genome for 6-mer/ESM and never use ORF counts.
+Practical rule: if read-level or low-coverage data are used, require >=50% of the genome for 6-mer/ESM and never use ORF counts.
 
 ## CORAL domain adaptation
 
@@ -42,8 +42,8 @@ Leave-one-panel-out, source panels aligned to the target with CORAL:
 
 | Target | Raw | CORAL | Change |
 |---|---|---|---|
-| KlebPhaCol | 0.617 | 0.551 | −0.066 |
-| HostBuster | 0.549 | 0.504 | −0.045 |
+| KlebPhaCol | 0.617 | 0.551 | -0.066 |
+| HostBuster | 0.549 | 0.504 | -0.045 |
 | Rotman | 0.581 | 0.618 | +0.037 |
 
 CORAL failed on two of three panels. The panel differences are driven by label definitions, experimental protocols and host composition, not by second-order feature statistics. **Do not enable CORAL by default.**

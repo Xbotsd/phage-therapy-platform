@@ -1,6 +1,6 @@
 # Phage Therapy Prediction Platform
 
-**V0.1.0 · research prototype · not for clinical use**
+**V0.1.0 . research prototype . not for clinical use**
 
 Given a bacterial host and a panel of candidate phages, this prototype returns five outputs: whether a phage can infect, an infection-efficiency estimate, an escape-risk estimate, a killing-magnitude estimate, and a therapy-feasibility score. It also provides fast top-k matching and an active-learning loop.
 
@@ -12,14 +12,14 @@ Given a bacterial host and a panel of candidate phages, this prototype returns f
 
 | Capability | Status |
 |---|---|
-| Host-range prediction / top-k ranking | ✅ real labels, reproducible results |
-| EOP estimation | ⚠️ prior calibrated on Arthrobacter (median 0.08), not a general model |
-| Escape risk | ⚠️ prior score plus a data contract; no public time-series labels |
-| Killing magnitude | ⚠️ PD simulation, not calibrated against time-kill data |
-| Therapy feasibility | ⚠️ weighted score + evidence level, returns `provisional` |
-| Active learning | ✅ uncertainty sampling + SQLite feedback store |
-| Panel calibration | ✅ isotonic calibration, ECE 0.24 → 0.02 |
-| Zero-shot cross-panel | ❌ three strategies failed (see `docs/gap-closing.md`) |
+| Host-range prediction / top-k ranking | OK real labels, reproducible results |
+| EOP estimation | WARN prior calibrated on Arthrobacter (median 0.08), not a general model |
+| Escape risk | WARN prior score plus a data contract; no public time-series labels |
+| Killing magnitude | WARN PD simulation, not calibrated against time-kill data |
+| Therapy feasibility | WARN weighted score + evidence level, returns `provisional` |
+| Active learning | OK uncertainty sampling + SQLite feedback store |
+| Panel calibration | OK isotonic calibration, ECE 0.24 -> 0.02 |
+| Zero-shot cross-panel | NO three strategies failed (see `docs/gap-closing.md`) |
 
 ---
 
@@ -63,7 +63,7 @@ Example output:
   - `core.py`: data loading, pair features, host-range model, EOP/escape/killing priors, feasibility scoring, active learning, SQLite
   - `cli.py`: `match`, `predict`, `active`, `seed`
 - `scripts/demo.py`: end-to-end demo
-- `data/kleb/features.npz`: cached features for the KlebPhaCol panel (63 hosts × 52 phages, 3,276 pairs)
+- `data/kleb/features.npz`: cached features for the KlebPhaCol panel (63 hosts x 52 phages, 3,276 pairs)
 - `results/`: metric summaries for the experiments
 - `docs/`: English method notes (architecture, SRA audit, gap closing)
 - `tests/`: three smoke tests
@@ -74,10 +74,10 @@ Raw genomes and the full experimental scripts are not distributed with this rele
 
 ## Data
 
-The main panel is the public Klebsiella phage–host interaction collection:
+The main panel is the public Klebsiella phage-host interaction collection:
 
-- `fultonbio/Catalysis-Dataset` → `KlebPhaCol` (63 × 52)
-- `HostBuster` (121 × 74) and `Rotman` (20 × 45) are used for cross-panel experiments
+- `fultonbio/Catalysis-Dataset` -> `KlebPhaCol` (63 x 52)
+- `HostBuster` (121 x 74) and `Rotman` (20 x 45) are used for cross-panel experiments
 
 This repository ships **derived features only**, not raw FASTA files. Sources and license caveats are in `data/README.md`.
 
@@ -96,10 +96,10 @@ Single panel (KlebPhaCol, ESM-2 8M + 6-mer):
 Other findings:
 
 - **ESM-2 650M did not help**: AUROC difference < 0.002 (`results/host_range_8m.json`).
-- **More panels did not automatically help**: 13,130 pairs, random 0.727, leave-one-panel 0.55–0.62.
+- **More panels did not automatically help**: 13,130 pairs, random 0.727, leave-one-panel 0.55-0.62.
 - **Zero-shot cross-panel failed**: CORAL, per-panel standardisation and routing were all worse than the global model.
 - **Few-shot needs ~250 target labels**: Rotman rose from 0.580 to 0.738.
-- **Prospective selection by probability, not uncertainty**: top-50 hit rate 0.64/0.66/0.77, 1.8–3.5× random.
+- **Prospective selection by probability, not uncertainty**: top-50 hit rate 0.64/0.66/0.77, 1.8-3.5x random.
 - **Calibration works**: ECE from 0.24 to 0.02.
 
 See `results/` and `docs/`.
@@ -110,15 +110,15 @@ See `results/` and `docs/`.
 
 ```text
 phage-therapy-platform/
-├── phageai/            # core package
-├── scripts/demo.py     # end-to-end demo
-├── data/kleb/          # cached features (no raw genomes)
-├── results/            # metric summaries
-├── docs/               # architecture, SRA audit, gap closing
-├── tests/              # smoke tests
-├── requirements.txt
-├── CITATION.cff
-└── LICENSE
+|-- phageai/            # core package
+|-- scripts/demo.py     # end-to-end demo
+|-- data/kleb/          # cached features (no raw genomes)
+|-- results/            # metric summaries
+|-- docs/               # architecture, SRA audit, gap closing
+|-- tests/              # smoke tests
+|-- requirements.txt
+|-- CITATION.cff
+`-- LICENSE
 ```
 
 ---
