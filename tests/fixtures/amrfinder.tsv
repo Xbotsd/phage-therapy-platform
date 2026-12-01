@@ -1,0 +1,4 @@
+Protein identifier	Contig id	Start	Stop	Strand	Gene symbol	Sequence name	Scope	Element type	Element subtype	Class	Subclass	Method
+p1	contig_1	100	500	+	blaCTX-M	beta-lactamase	core	AMR	AMR	BETA-LACTAMASE	CEPHALOSPORIN	EXACTX
+p2	contig_1	600	900	+	tetA	tetracycline efflux	core	AMR	AMR	TETRACYCLINE	TETRACYCLINE	EXACTX
+p3	contig_1	1000	1200	+	hlyA	hemolysin	core	VIRULENCE	VIRULENCE	HEMOLYSIN	HEMOLYSIN	EXACTX

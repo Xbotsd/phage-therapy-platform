@@ -1,0 +1,4 @@
+Contig	Prophage	Start	Stop	Length	Score
+contig_1	1	1000	20000	19000	0.91
+contig_1	2	30000	45000	15000	0.88
+contig_2	0	0	0	0	0.00

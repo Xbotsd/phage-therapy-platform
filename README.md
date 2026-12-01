@@ -1,10 +1,10 @@
 # Phage Therapy Prediction Platform
 
-**V0.1.0 . research prototype . not for clinical use**
+**V0.1.1 . research prototype . not for clinical use**
 
 Given a bacterial host and a panel of candidate phages, this prototype returns five outputs: whether a phage can infect, an infection-efficiency estimate, an escape-risk estimate, a killing-magnitude estimate, and a therapy-feasibility score. It also provides fast top-k matching and an active-learning loop.
 
-> V0.1.0 is a runnable research prototype, not a medical device. Only host-range prediction is trained on real labels. EOP, escape, killing and feasibility are priors or simulations and are flagged `provisional`.
+> V0.1.1 is a runnable research prototype, not a medical device. Only host-range prediction is trained on real labels. EOP, escape, killing and feasibility are priors or simulations and are flagged `provisional`.
 
 ---
 
@@ -18,6 +18,10 @@ Given a bacterial host and a panel of candidate phages, this prototype returns f
 | Killing magnitude | WARN PD simulation, not calibrated against time-kill data |
 | Therapy feasibility | WARN weighted score + evidence level, returns `provisional` |
 | Active learning | OK uncertainty sampling + SQLite feedback store |
+| Immune interference | WARN heuristic; IC50 1:200, route/prior-IgG weights |
+| Safety screen | OK PhiSpy for bacterial hosts, AMRFinderPlus; phage genomes use annotations |
+| Uncertainty | OK ECE 0.015 after isotonic; conformal coverage 89.4% |
+| Detectability design | OK POD ceiling and minimum detectable EOP (not a predictor) |
 | Panel calibration | OK isotonic calibration, ECE 0.24 -> 0.02 |
 | Zero-shot cross-panel | NO three strategies failed (see `docs/gap-closing.md`) |
 
@@ -61,7 +65,13 @@ Example output:
 
 - `phageai/`
   - `core.py`: data loading, pair features, host-range model, EOP/escape/killing priors, feasibility scoring, active learning, SQLite
-  - `cli.py`: `match`, `predict`, `active`, `seed`
+  - `cli.py`: `match`, `predict`, `active`, `seed`, `detectability`, `detectability-floor`, `detectability-sweep`
+  - `immunity.py`: anti-phage antibody neutralisation, second-order clearance, route/prior-IgG risk
+  - `safety.py`: PhiSpy (bacterial host) and AMRFinderPlus parsers; phage-genome annotation screen
+  - `uncertainty.py`: ECE, reliability curve, split-conformal prediction, isotonic calibration
+  - `pkpd.py`: second-order clearance plus Hill killing
+  - `cocktail.py`: greedy and exact host-coverage selection
+  - `detectability.py`: POD ceiling and minimum detectable EOP (design utility, not a predictor)
 - `scripts/demo.py`: end-to-end demo
 - `data/kleb/features.npz`: cached features for the KlebPhaCol panel (63 hosts x 52 phages, 3,276 pairs)
 - `results/`: metric summaries for the experiments

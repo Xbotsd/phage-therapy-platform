@@ -21,6 +21,8 @@ from sklearn.linear_model import LogisticRegression
 from sklearn.metrics import roc_auc_score
 from sklearn.preprocessing import StandardScaler
 
+from .immunity import immune_interference_risk, neutralization_fraction
+
 ROOT = Path(os.environ.get("PHAGE_DATA_DIR", Path(__file__).resolve().parents[1] / "data"))
 PANELS = {
     "kleb": ROOT / "kleb" / "features.npz",
@@ -118,7 +120,7 @@ def kill_log10(eop: float, moi: float = 1.0, max_log: float = 6.0) -> float:
 
 
 def feasibility(host_range_prob: float, eop: float, escape: float, kill: float,
-                evidence_level: float) -> Dict:
+                evidence_level: float, immune_risk: float = 0.0) -> Dict:
     coverage = host_range_prob
     efficiency = eop
     escape_safety = 1 - escape
@@ -134,6 +136,8 @@ def feasibility(host_range_prob: float, eop: float, escape: float, kill: float,
         reasons.append("evidence weak: no measured EOP or resistance data")
     if kill < 1.0:
         reasons.append("predicted killing < 1 log10")
+    if immune_risk >= 0.6:
+        reasons.append("immune interference risk high: consider local delivery or serum neutralisation testing")
     label = "high" if efficacy >= 0.7 else ("medium" if efficacy >= 0.5 else "low")
     return {
         "efficacy_score": round(float(efficacy), 3),
@@ -146,18 +150,26 @@ def feasibility(host_range_prob: float, eop: float, escape: float, kill: float,
             "resistance/escape time series",
             "bacterial kill kinetics",
             "phage genome safety (temperate/AMR genes)",
+            "anti-phage IgG / serum neutralisation",
         ],
     }
 
 
-def predict_pair(model: HostRangeModel, phage: str, host: str, moi: float = 1.0) -> Dict:
+def predict_pair(model: HostRangeModel, phage: str, host: str, moi: float = 1.0,
+                 route: str = "intravenous", anti_phage_titer: float = 0.0,
+                 ic50: float = 200.0, prior_igg: float = 0.3,
+                 purified: bool = True, morphotype: str = "myovirus") -> Dict:
     panel = model.panel
     pi = panel.phages.index(phage)
     hi = panel.hosts.index(host)
     p = model.predict(pi, hi)
     eop = eop_prior(p)
     esc = escape_risk(p)
-    kill = kill_log10(eop, moi)
+    immune = immune_interference_risk(route, prior_igg=prior_igg,
+                                      purified=purified, morphotype=morphotype)
+    neutralization = neutralization_fraction(anti_phage_titer, ic50)
+    eop_effective = eop * (1.0 - neutralization)
+    kill = kill_log10(eop_effective, moi)
     ev = 0.3  # binary matrix only
     return {
         "panel": panel.name,
@@ -165,9 +177,12 @@ def predict_pair(model: HostRangeModel, phage: str, host: str, moi: float = 1.0)
         "host": host,
         "host_range_prob": round(p, 4),
         "eop_pred": round(eop, 4),
+        "eop_effective": round(eop_effective, 4),
         "escape_risk": round(esc, 4),
         "kill_log10": round(kill, 3),
-        "feasibility": feasibility(p, eop, esc, kill, ev),
+        "immune_interference": immune,
+        "neutralization": round(neutralization, 4),
+        "feasibility": feasibility(p, eop_effective, esc, kill, ev, immune["score"]),
         "evidence_level": ev,
     }
 
